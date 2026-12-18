@@ -1,240 +1,676 @@
-/* 1. Reset minimal */
+/* 1. Reset minimal et base */
 *, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-}
-
-body, h1, h2, h3, p, ul, dl, dd, figure {
-  margin: 0;
-}
-
-ul {
-  padding: 0;
-  list-style: none;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-address {
-  font-style: normal;
-}
-
-body {
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-  background: #fff;
-  color: #111;
-}
-
-/* 2. Conteneur, blocs et boutons neutres */
-.wrap {
-  max-width: 72rem;
-  margin-inline: auto;
-  padding-inline: 1rem;
-}
-
-.section {
-  padding-block: 3rem;
-}
-
-.box {
-  border: 1px solid #ccc;
-  padding: 1rem;
-  background: #fff;
-}
-
-.btn {
-  display: inline-block;
-  border: 1px solid #111;
-  padding: 0.4rem 0.8rem;
-  background: #f5f5f5;
-  color: #111;
-  text-decoration: none;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
-
-/* 3. Grilles */
-.grid {
-  display: grid;
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
-.grid-auto {
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-}
-
-/* 4. Barre de navigation */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: #fff;
-  border-bottom: 1px solid #ccc;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 4rem;
-  gap: 1rem;
-}
-
-.nav-links {
-  display: none;
-  gap: 1rem;
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.mobile-menu {
-  display: none;
-  border-top: 1px solid #ccc;
-  padding: 0.5rem 1rem;
-}
-
-.mobile-menu.is-open {
-  display: block;
-}
-
-.mobile-menu a {
-  display: block;
-  padding: 0.4rem 0;
-}
-
-/* 5. Hero et contenu des blocs */
-.hero {
-  display: grid;
-  gap: 1.5rem;
-  align-items: center;
-}
-
-.facts > div + div {
-  margin-top: 0.75rem;
-}
-
-.facts dt {
-  font-size: 0.875rem;
-  color: #555;
-}
-
-.box > p,
-.box > figure {
-  margin-top: 0.5rem;
-}
-
-.list {
-  margin-top: 0.5rem;
-  padding-left: 1.25rem;
-  list-style: disc;
-}
-
-/* 6. Contact */
-.contact-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.contact-value {
-  overflow-wrap: anywhere;
-}
-
-/* 7. Pied de page */
-.site-footer {
-  border-top: 1px solid #ccc;
-  padding-block: 1.5rem;
-  text-align: center;
-  font-size: 0.875rem;
-}
-
-/* 8. Modale */
-body.no-scroll {
-  overflow: hidden;
-}
-
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: none;
-  align-items: flex-start;
-  justify-content: center;
-  overflow-y: auto;
-  padding: 1rem;
-  background: rgba(0, 0, 0, 0.5);
-}
-
-.modal.is-open {
-  display: flex;
-}
-
-.modal-box {
-  position: relative;
-  width: 100%;
-  max-width: 44rem;
-  margin-top: 2rem;
-}
-
-.modal-close {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-}
-
-.modal-body > * + * {
-  margin-top: 0.75rem;
-}
-
-.modal-body h3 {
-  padding-right: 5rem;
-}
-
-/* 9. Responsive (tablette / bureau) */
-@media (min-width: 768px) {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    background: #fff;
+    color: #111;
+  }
+  
+  h1, h2, h3, h4, p, ul, ol, figure, dl, dd {
+    margin: 0;
+  }
+  
+  ul, ol {
+    padding: 0;
+    list-style: none;
+  }
+  
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  
+  img {
+    display: block;
+    max-width: 100%;
+  }
+  
+  button, input, textarea {
+    font: inherit;
+    color: inherit;
+  }
+  
+  button {
+    cursor: pointer;
+  }
+  
+  [hidden] {
+    display: none !important;
+  }
+  
+  body.no-scroll {
+    overflow: hidden;
+  }
+  
+  .container {
+    width: min(1160px, 100% - 2rem);
+    margin-inline: auto;
+  }
+  
+  /* 2. Sections et éléments communs neutres */
+  .section {
+    padding-block: 3.5rem;
+    border-top: 1px solid #ccc;
+  }
+  
+  .section-head {
+    margin-bottom: 1.5rem;
+  }
+  
+  .section-head.center {
+    text-align: center;
+  }
+  
+  .section-head.center .lead {
+    margin-inline: auto;
+  }
+  
+  .lead {
+    margin-top: 0.5rem;
+    max-width: 40rem;
+    color: #555;
+  }
+  
+  .pill {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid #ccc;
+    font-size: 0.75rem;
+  }
+  
+  .card {
+    border: 1px solid #ccc;
+    padding: 1.25rem;
+    background: #fff;
+  }
+  
+  .btn, .copy-btn, .filter, .tag {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid #111;
+    background: #f5f5f5;
+  }
+  
+  .filter.is-active {
+    background: #111;
+    color: #fff;
+  }
+  
+  .tag.is-s2 {
+    border-style: dashed;
+    opacity: 0.5;
+  }
+  
+  .ico-sq, .sq, .logo-sq {
+    display: grid;
+    place-items: center;
+    flex: none;
+    border: 1px solid #111;
+    background: #f5f5f5;
+  }
+  
+  .logo-sq {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .ico-sq {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .sq {
+    width: 32px;
+    height: 32px;
+    font-size: 0.75rem;
+  }
+  
+  .sq-row, .tags, .badges, .chips, .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .tags {
+    padding-top: 0.75rem;
+    border-top: 1px solid #ccc;
+  }
+  
+  .link-more {
+    padding: 0;
+    border: 0;
+    background: none;
+    text-decoration: underline;
+  }
+  
+  /* 3. Barre de navigation */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #ccc;
+    background: #fff;
+  }
+  
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
   .nav-links {
     display: flex;
+    gap: 0.75rem;
   }
-
-  .burger,
-  .mobile-menu,
-  .mobile-menu.is-open {
+  
+  .nav-links a {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid transparent;
+  }
+  
+  .nav-links a.is-active {
+    border-color: #111;
+  }
+  
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .burger {
     display: none;
   }
-
+  
+  /* 4. Hero */
   .hero {
-    grid-template-columns: 3fr 2fr;
+    padding-block: 4rem;
   }
-
-  .grid-2 {
-    grid-template-columns: repeat(2, 1fr);
+  
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem;
+    align-items: center;
   }
-
-  .grid-3 {
+  
+  .hero-name .last {
+    display: block;
+  }
+  
+  .hero-kicker, .hero-text, .chips, .hero-cta {
+    margin-top: 1rem;
+  }
+  
+  .profile-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #ccc;
+  }
+  
+  .profile-head small {
+    display: block;
+    color: #555;
+  }
+  
+  .profile-list {
+    display: grid;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid #ccc;
+  }
+  
+  .metrics {
+    display: grid;
     grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    padding-top: 0.75rem;
   }
-}
+  
+  .metric {
+    border: 1px solid #ccc;
+    padding: 0.5rem;
+    text-align: center;
+  }
+  
+  .metric b, .metric span {
+    display: block;
+  }
+  
+  .scroll-hint {
+    display: block;
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.875rem;
+  }
+  
+  /* 5. Compétences & filtres */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .filter-sep {
+    width: 1px;
+    height: 20px;
+    background: #ccc;
+  }
+  
+  .rt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  
+  .rt-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .ac-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid #ccc;
+  }
+  
+  .ac-item {
+    display: inline-flex;
+  }
+  
+  /* 6. Outils */
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 0.75rem;
+  }
+  
+  .tool {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+  }
+  
+  /* 7. Projets (bento) et Lab */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  
+  .sae.wide {
+    grid-column: span 2;
+  }
+  
+  .sae, .lab {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+  
+  .card-img {
+    height: 120px;
+    overflow: hidden;
+    border-bottom: 1px solid #ccc;
+    background: #e5e5e5;
+  }
+  
+  .card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .sae-body, .lab-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+  }
+  
+  .sae-foot, .lab .tags {
+    margin-top: auto;
+  }
+  
+  .s2-band {
+    grid-column: 1 / -1;
+    padding: 1rem;
+    border: 1px dashed #999;
+    text-align: center;
+  }
+  
+  .lab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  
+  /* 8. Parcours (frise alternée) */
+  .timeline {
+    position: relative;
+    max-width: 900px;
+    margin-inline: auto;
+  }
+  
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: #ccc;
+  }
+  
+  .tl-item {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    gap: 1rem;
+    align-items: start;
+    margin-bottom: 2rem;
+  }
+  
+  .tl-item .card {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  
+  .tl-item:nth-child(even) .card {
+    grid-column: 3;
+  }
+  
+  .tl-ico {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  
+  .card.is-current {
+    border-color: #111;
+  }
+  
+  .bullets {
+    margin-top: 0.5rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  
+  /* 9. Certifications */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  
+  .cert {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .cert strong, .cert small {
+    display: block;
+  }
+  
+  /* 10. Contact et formulaire */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  
+  .contact-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+  
+  .c-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  
+  .c-main {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  
+  .c-main small {
+    display: block;
+    color: #555;
+  }
+  
+  .form-card {
+    display: grid;
+    gap: 0.75rem;
+  }
+  
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  
+  input, textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #ccc;
+  }
+  
+  textarea {
+    min-height: 140px;
+    resize: vertical;
+  }
+  
+  .form-note, .form-status {
+    font-size: 0.875rem;
+    text-align: center;
+  }
+  
+  /* 11. Pied de page et bouton retour en haut */
+  .footer {
+    padding-block: 1.5rem;
+    border-top: 1px solid #ccc;
+    text-align: center;
+    font-size: 0.875rem;
+  }
+  
+  .to-top {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 55;
+    display: none;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #111;
+    background: #fff;
+  }
+  
+  .to-top.is-visible {
+    display: grid;
+    place-items: center;
+  }
+  
+  /* 12. Modale et lightbox */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 2rem 1rem;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  
+  .modal.is-open {
+    display: flex;
+  }
+  
+  .modal-box {
+    position: relative;
+    width: min(760px, 100%);
+    padding: 1.5rem;
+    border: 1px solid #ccc;
+    background: #fff;
+  }
+  
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+  }
+  
+  .modal-body h3 {
+    padding-right: 5rem;
+  }
+  
+  .modal-body h4 {
+    margin-top: 1.25rem;
+  }
+  
+  .proofs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  
+  .proof-ph {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    border: 1px dashed #999;
+    background: #f5f5f5;
+  }
+  
+  .proof img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    cursor: zoom-in;
+  }
+  
+  .grille {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  
+  .grille li {
+    border: 1px solid #ccc;
+    padding: 0.75rem;
+  }
+  
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    place-items: center;
+    padding: 1.5rem;
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    cursor: zoom-out;
+  }
+  
+  .lightbox.is-open {
+    display: grid;
+  }
+  
+  .lightbox img {
+    max-height: 85vh;
+  }
+  
+  /* 13. Responsive : tablette (<= 900px / 760px) et mobile (<= 560px) */
+  @media (max-width: 900px) {
+    .burger {
+      display: inline-block;
+    }
+  
+    .nav-links {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      display: none;
+      flex-direction: column;
+      padding: 0.75rem;
+      border-bottom: 1px solid #ccc;
+      background: #fff;
+    }
+  
+    .nav-links.is-open {
+      display: flex;
+    }
+  
+    .hero-grid, .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .bento {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 760px) {
+    .timeline::before {
+      left: 20px;
+    }
+  
+    .tl-item {
+      grid-template-columns: 40px 1fr;
+    }
+  
+    .tl-ico {
+      grid-column: 1;
+    }
+  
+    .tl-item .card, .tl-item:nth-child(even) .card {
+      grid-column: 2;
+    }
+  }
+  
+  @media (max-width: 560px) {
+    .bento {
+      grid-template-columns: 1fr;
+    }
+  
+    .sae.wide {
+      grid-column: auto;
+    }
+  
+    .row, .proofs {
+      grid-template-columns: 1fr;
+    }
+  }
