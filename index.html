@@ -2,210 +2,531 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prénom Nom | Portfolio</title>
-  <meta name="description" content="Portfolio présentant mon parcours, mes compétences et mes réalisations.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prénom NOM | Portfolio</title>
+  <meta name="description" content="Portfolio personnel présentant mon parcours, mes compétences et mes réalisations.">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
-  <!-- En-tête et navigation -->
-  <header class="site-header">
-    <nav class="wrap nav" aria-label="Navigation principale">
-      <a href="#accueil" class="logo">Prénom Nom</a>
-      <ul class="nav-links">
-        <li><a href="#accueil">Accueil</a></li>
-        <li><a href="#apropos">À propos</a></li>
+  <!-- Barre de navigation -->
+  <header class="nav">
+    <a href="#accueil" class="brand"><span class="logo-sq">XY</span><span>Prénom</span></a>
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links" id="navLinks">
         <li><a href="#competences">Compétences</a></li>
-        <li><a href="#projets">Projets</a></li>
+        <li><a href="#saes">Projets</a></li>
+        <li><a href="#lab">Lab</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#certifs">Certifications</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <div class="nav-actions">
-        <a href="cv.pdf" download class="btn">Télécharger mon CV</a>
-        <button type="button" id="burger" class="btn burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
-      </div>
     </nav>
-    <ul id="mobileMenu" class="mobile-menu">
-      <li><a href="#accueil">Accueil</a></li>
-      <li><a href="#apropos">À propos</a></li>
-      <li><a href="#competences">Compétences</a></li>
-      <li><a href="#projets">Projets</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <div class="nav-actions">
+      <a class="btn" href="cv.pdf" download>CV</a>
+      <button type="button" id="burger" class="btn burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    </div>
   </header>
 
   <main>
-    <!-- Accueil -->
-    <section id="accueil" class="wrap section hero">
-      <div>
-        <h1>Titre principal</h1>
-        <p>Courte phrase d'introduction sur mon profil et mon objectif.</p>
-        <div class="actions">
-          <a href="#competences" class="btn">Voir mes compétences</a>
-          <a href="#" class="btn">LinkedIn</a>
-          <a href="#" class="btn">GitHub</a>
-        </div>
-      </div>
-      <dl class="box facts">
+    <!-- 1. Hero -->
+    <section id="accueil" class="hero">
+      <div class="container hero-grid">
         <div>
-          <dt>Formation</dt>
-          <dd>Intitulé de la formation</dd>
+          <h1 class="hero-name">Prénom<span class="last">NOM</span></h1>
+          <p class="hero-kicker">Formation · Objectif professionnel</p>
+          <p class="hero-text">Courte phrase d'introduction sur mon profil et mon objectif.</p>
+          <div class="chips">
+            <a class="btn" href="#">GitHub</a>
+            <a class="btn" href="#">LinkedIn</a>
+            <a class="btn" href="#contact">Contact</a>
+          </div>
+          <div class="hero-cta">
+            <a class="btn" href="#contact">Me contacter</a>
+            <a class="btn" href="#saes">Voir mes projets</a>
+          </div>
         </div>
-        <div>
-          <dt>Objectif</dt>
-          <dd>Poste ou spécialité visée</dd>
-        </div>
-        <div>
-          <dt>Niveau</dt>
-          <dd>Année ou statut actuel</dd>
-        </div>
-      </dl>
+
+        <aside class="card profile" aria-label="Carte de profil">
+          <div class="profile-head">
+            <span class="logo-sq">XY</span>
+            <div>
+              <strong>Prénom NOM</strong>
+              <small>Intitulé · Spécialité</small>
+            </div>
+          </div>
+          <ul class="profile-list">
+            <li>Établissement / Ville</li>
+            <li>Disponibilité / Objectif</li>
+            <li>Langues</li>
+          </ul>
+          <div class="metrics">
+            <div class="metric"><b>0</b><span>Projets</span></div>
+            <div class="metric"><b>0</b><span>Compétences</span></div>
+            <div class="metric"><b>0</b><span>Certifs</span></div>
+          </div>
+        </aside>
+      </div>
+      <a class="scroll-hint" href="#competences">Défiler</a>
     </section>
 
-    <!-- À propos -->
-    <section id="apropos" class="wrap section">
-      <h2>À propos</h2>
-      <div class="grid grid-3">
-        <article class="box">
-          <h3>Présentation</h3>
-          <p>Quelques lignes sur mon parcours et mes motivations.</p>
-        </article>
-        <article class="box">
-          <h3>Objectif professionnel</h3>
-          <p>Type de poste recherché, rythme et mobilité.</p>
-        </article>
-        <article class="box">
-          <h3>Certifications et formations</h3>
-          <ul class="list">
-            <li>Certification ou formation 1</li>
-            <li>Certification ou formation 2</li>
-          </ul>
-        </article>
+    <!-- 2. Compétences & filtres -->
+    <section id="competences" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">Compétences</span>
+          <h2 class="h2">Mes <span>compétences</span></h2>
+          <p class="lead">Filtre par catégorie ou par projet, puis clique sur un élément pour ouvrir sa fiche détaillée.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filtrer les compétences">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Tout</button>
+          <button type="button" class="filter" data-filter="G1" aria-pressed="false">Catégorie 1</button>
+          <button type="button" class="filter" data-filter="G2" aria-pressed="false">Catégorie 2</button>
+          <button type="button" class="filter" data-filter="G3" aria-pressed="false">Catégorie 3</button>
+          <span class="filter-sep" aria-hidden="true"></span>
+          <button type="button" class="filter" data-filter="P1" aria-pressed="false">P1</button>
+          <button type="button" class="filter" data-filter="P2" aria-pressed="false">P2</button>
+        </div>
+
+        <div class="rt-grid">
+          <!-- Catégorie 1 -->
+          <article class="card rt-card" data-rt="G1">
+            <h3>Catégorie 1</h3>
+            <p class="desc">Courte description de la catégorie 1.</p>
+            <div class="sq-row"><span class="sq">O1</span><span class="sq">O2</span></div>
+            <ul class="ac-list">
+              <li class="ac-item" id="ac-1-1" data-saes="P1 P2">
+                <button type="button" class="tag tag-btn" data-open="ac-1-1">Élément 1.1</button>
+                <div class="modal-source" hidden>
+                  <p class="eyebrow">Élément 1.1 · Catégorie 1</p>
+                  <h3>Titre de l'élément 1.1</h3>
+                  <div class="badges">
+                    <button type="button" class="tag tag-btn" data-open="sae-1">Projet 1</button>
+                    <button type="button" class="tag tag-btn" data-open="sae-2">Projet 2</button>
+                  </div>
+                  <h4>Trace</h4>
+                  <figure class="proof">
+                    <!-- Remplacer ce bloc par : <img src="img/trace.png" alt="Description"> (zoom au clic actif) -->
+                    <div class="proof-ph">Image de la trace</div>
+                    <figcaption>Légende de la trace.</figcaption>
+                  </figure>
+                  <h4>Analyse</h4>
+                  <ol class="grille">
+                    <li><strong>1. Justification</strong><p>Pourquoi cette trace est pertinente.</p></li>
+                    <li><strong>2. Actions réalisées</strong><p>Ce qui a été fait concrètement.</p></li>
+                    <li><strong>3. Démarche et outils</strong><p>Méthode et outils mobilisés.</p></li>
+                    <li><strong>4. Difficultés et apprentissages</strong><p>Problèmes rencontrés et solutions.</p></li>
+                    <li><strong>5. Pistes d'amélioration</strong><p>Ce qui pourrait être approfondi.</p></li>
+                  </ol>
+                </div>
+              </li>
+
+              <li class="ac-item" id="ac-1-2" data-saes="P1">
+                <button type="button" class="tag tag-btn" data-open="ac-1-2">Élément 1.2</button>
+                <div class="modal-source" hidden>
+                  <p class="eyebrow">Élément 1.2 · Catégorie 1</p>
+                  <h3>Titre de l'élément 1.2</h3>
+                  <div class="badges">
+                    <button type="button" class="tag tag-btn" data-open="sae-1">Projet 1</button>
+                  </div>
+                  <h4>Trace</h4>
+                  <figure class="proof">
+                    <div class="proof-ph">Image de la trace</div>
+                    <figcaption>Légende de la trace.</figcaption>
+                  </figure>
+                  <h4>Analyse</h4>
+                  <ol class="grille">
+                    <li><strong>1. Justification</strong><p>À renseigner.</p></li>
+                    <li><strong>2. Actions réalisées</strong><p>À renseigner.</p></li>
+                    <li><strong>3. Démarche et outils</strong><p>À renseigner.</p></li>
+                    <li><strong>4. Difficultés et apprentissages</strong><p>À renseigner.</p></li>
+                    <li><strong>5. Pistes d'amélioration</strong><p>À renseigner.</p></li>
+                  </ol>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Catégorie 2 -->
+          <article class="card rt-card" data-rt="G2">
+            <h3>Catégorie 2</h3>
+            <p class="desc">Courte description de la catégorie 2.</p>
+            <div class="sq-row"><span class="sq">O3</span></div>
+            <ul class="ac-list">
+              <li class="ac-item" id="ac-2-1" data-saes="P2">
+                <button type="button" class="tag tag-btn" data-open="ac-2-1">Élément 2.1</button>
+                <div class="modal-source" hidden>
+                  <p class="eyebrow">Élément 2.1 · Catégorie 2</p>
+                  <h3>Titre de l'élément 2.1</h3>
+                  <div class="badges">
+                    <button type="button" class="tag tag-btn" data-open="sae-2">Projet 2</button>
+                  </div>
+                  <h4>Trace</h4>
+                  <figure class="proof">
+                    <div class="proof-ph">Image de la trace</div>
+                    <figcaption>Légende de la trace.</figcaption>
+                  </figure>
+                  <h4>Analyse</h4>
+                  <ol class="grille">
+                    <li><strong>1. Justification</strong><p>À renseigner.</p></li>
+                    <li><strong>2. Actions réalisées</strong><p>À renseigner.</p></li>
+                    <li><strong>3. Démarche et outils</strong><p>À renseigner.</p></li>
+                    <li><strong>4. Difficultés et apprentissages</strong><p>À renseigner.</p></li>
+                    <li><strong>5. Pistes d'amélioration</strong><p>À renseigner.</p></li>
+                  </ol>
+                </div>
+              </li>
+              <!-- Exemple d'élément non cliquable (prévu pour plus tard) -->
+              <li class="ac-item" data-saes=""><span class="tag is-s2">Élément futur</span></li>
+            </ul>
+          </article>
+
+          <!-- Catégorie 3 -->
+          <article class="card rt-card" data-rt="G3">
+            <h3>Catégorie 3</h3>
+            <p class="desc">Courte description de la catégorie 3.</p>
+            <div class="sq-row"><span class="sq">O4</span></div>
+            <ul class="ac-list">
+              <li class="ac-item" id="ac-3-1" data-saes="P1 P2">
+                <button type="button" class="tag tag-btn" data-open="ac-3-1">Élément 3.1</button>
+                <div class="modal-source" hidden>
+                  <p class="eyebrow">Élément 3.1 · Catégorie 3</p>
+                  <h3>Titre de l'élément 3.1</h3>
+                  <div class="badges">
+                    <button type="button" class="tag tag-btn" data-open="sae-3">Projet 3</button>
+                    <button type="button" class="tag tag-btn" data-open="sae-4">Projet 4</button>
+                  </div>
+                  <h4>Trace</h4>
+                  <figure class="proof">
+                    <div class="proof-ph">Image de la trace</div>
+                    <figcaption>Légende de la trace.</figcaption>
+                  </figure>
+                  <h4>Analyse</h4>
+                  <ol class="grille">
+                    <li><strong>1. Justification</strong><p>À renseigner.</p></li>
+                    <li><strong>2. Actions réalisées</strong><p>À renseigner.</p></li>
+                    <li><strong>3. Démarche et outils</strong><p>À renseigner.</p></li>
+                    <li><strong>4. Difficultés et apprentissages</strong><p>À renseigner.</p></li>
+                    <li><strong>5. Pistes d'amélioration</strong><p>À renseigner.</p></li>
+                  </ol>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Compétences -->
-    <section id="competences" class="wrap section">
-      <h2>Compétences</h2>
-      <div class="grid grid-3">
-        <article class="box">
-          <h3>Catégorie 1</h3>
-          <ul class="list">
-            <li>Compétence 1</li>
-            <li>Compétence 2</li>
-          </ul>
-        </article>
-        <article class="box">
-          <h3>Catégorie 2</h3>
-          <ul class="list">
-            <li>Compétence 1</li>
-            <li>Compétence 2</li>
-          </ul>
-        </article>
-        <article class="box">
-          <h3>Catégorie 3</h3>
-          <ul class="list">
-            <li>Compétence 1</li>
-            <li>Compétence 2</li>
-          </ul>
-        </article>
+    <!-- 3. Outils & technologies -->
+    <section id="outils" class="section" data-nav="competences">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">Outils</span>
+          <h2 class="h2">Outils &amp; <span>technologies</span></h2>
+          <p class="lead">Liste des outils utilisés.</p>
+        </div>
+        <div class="tools">
+          <div class="tool"><span class="sq">O1</span>Outil 1</div>
+          <div class="tool"><span class="sq">O2</span>Outil 2</div>
+          <div class="tool"><span class="sq">O3</span>Outil 3</div>
+          <div class="tool"><span class="sq">O4</span>Outil 4</div>
+        </div>
       </div>
     </section>
 
-    <!-- Projets (avec contenu de modale caché) -->
-    <section id="projets" class="wrap section">
-      <h2>Projets</h2>
-      <div class="grid grid-auto">
-        <article class="box">
-          <h3>Projet 1</h3>
-          <p>Courte description du contexte et de l'objectif.</p>
-          <ul class="list">
-            <li>Action réalisée 1</li>
-            <li>Action réalisée 2</li>
-          </ul>
-          <p>Outils : Outil A, Outil B</p>
-          <div class="actions">
-            <button type="button" class="btn" data-modal="projet-1">Voir le détail</button>
-          </div>
-          <!-- Contenu injecté dans la modale au clic -->
-          <div id="projet-1" hidden>
-            <h3>Projet 1</h3>
-            <figure>
-              <img src="img/projet-1.png" alt="Aperçu du projet 1">
-              <figcaption>Légende de l'image ou de la capture.</figcaption>
-            </figure>
-            <p>Détail de la démarche, difficultés rencontrées et bilan.</p>
-          </div>
-        </article>
+    <!-- 4. Projets (grille bento) -->
+    <section id="saes" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">Projets</span>
+          <h2 class="h2">Mes <span>projets</span></h2>
+          <p class="lead">Présentation des projets en grille bento avec fiche détaillée en modale.</p>
+        </div>
 
-        <article class="box">
-          <h3>Projet 2</h3>
-          <p>Courte description du contexte et de l'objectif.</p>
-          <ul class="list">
-            <li>Action réalisée 1</li>
-            <li>Action réalisée 2</li>
-          </ul>
-          <p>Outils : Outil A, Outil B</p>
-          <div class="actions">
-            <button type="button" class="btn" data-modal="projet-2">Voir le détail</button>
-          </div>
-          <div id="projet-2" hidden>
-            <h3>Projet 2</h3>
-            <p>Détail de la démarche, difficultés rencontrées et bilan.</p>
-          </div>
-        </article>
+        <div class="bento">
+          <article class="card sae wide" id="sae-1">
+            <div class="card-img"><img src="img/projet-1.png" alt="Aperçu du projet 1" loading="lazy"></div>
+            <div class="sae-body">
+              <div class="sae-top"><span class="sae-num">01</span></div>
+              <p class="sae-meta">Projet 1 · Période</p>
+              <h3>Titre du projet 1</h3>
+              <p class="sae-sum">Résumé du contexte et de l'objectif.</p>
+              <div class="sq-row"><span class="sq">O1</span><span class="sq">O2</span></div>
+              <div class="tags">
+                <button type="button" class="tag tag-btn" data-open="ac-1-1">Élément 1.1</button>
+                <button type="button" class="tag tag-btn" data-open="ac-1-2">Élément 1.2</button>
+              </div>
+              <div class="sae-foot"><button type="button" class="link-more" data-open="sae-1">Voir le détail →</button></div>
+              <div class="modal-source" hidden>
+                <p class="eyebrow">Projet 1 · Période</p>
+                <h3>Titre du projet 1</h3>
+                <h4>Contexte et objectif</h4>
+                <p>Description du contexte et de l'objectif.</p>
+                <h4>Démarche</h4>
+                <ul class="bullets">
+                  <li>Étape 1</li>
+                  <li>Étape 2</li>
+                </ul>
+                <h4>Preuves</h4>
+                <div class="proofs">
+                  <figure class="proof"><div class="proof-ph">Image 1</div><figcaption>Légende 1</figcaption></figure>
+                  <figure class="proof"><div class="proof-ph">Image 2</div><figcaption>Légende 2</figcaption></figure>
+                </div>
+                <h4>Éléments associés</h4>
+                <div class="badges">
+                  <button type="button" class="tag tag-btn" data-open="ac-1-1">Élément 1.1</button>
+                  <button type="button" class="tag tag-btn" data-open="ac-1-2">Élément 1.2</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card sae" id="sae-2">
+            <div class="card-img"><img src="img/projet-2.png" alt="Aperçu du projet 2" loading="lazy"></div>
+            <div class="sae-body">
+              <div class="sae-top"><span class="sae-num">02</span></div>
+              <p class="sae-meta">Projet 2 · Période</p>
+              <h3>Titre du projet 2</h3>
+              <p class="sae-sum">Résumé du contexte et de l'objectif.</p>
+              <div class="sq-row"><span class="sq">O3</span></div>
+              <div class="tags">
+                <button type="button" class="tag tag-btn" data-open="ac-1-1">Élément 1.1</button>
+                <button type="button" class="tag tag-btn" data-open="ac-2-1">Élément 2.1</button>
+              </div>
+              <div class="sae-foot"><button type="button" class="link-more" data-open="sae-2">Voir le détail →</button></div>
+              <div class="modal-source" hidden>
+                <p class="eyebrow">Projet 2 · Période</p>
+                <h3>Titre du projet 2</h3>
+                <h4>Contexte et objectif</h4>
+                <p>Description du contexte et de l'objectif.</p>
+                <h4>Démarche</h4>
+                <ul class="bullets">
+                  <li>Étape 1</li>
+                  <li>Étape 2</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="card sae" id="sae-3">
+            <div class="card-img"><img src="img/projet-3.png" alt="Aperçu du projet 3" loading="lazy"></div>
+            <div class="sae-body">
+              <div class="sae-top"><span class="sae-num">03</span></div>
+              <p class="sae-meta">Projet 3 · Période</p>
+              <h3>Titre du projet 3</h3>
+              <p class="sae-sum">Résumé du contexte et de l'objectif.</p>
+              <div class="sq-row"><span class="sq">O4</span></div>
+              <div class="tags">
+                <button type="button" class="tag tag-btn" data-open="ac-3-1">Élément 3.1</button>
+              </div>
+              <div class="sae-foot"><button type="button" class="link-more" data-open="sae-3">Voir le détail →</button></div>
+              <div class="modal-source" hidden>
+                <p class="eyebrow">Projet 3 · Période</p>
+                <h3>Titre du projet 3</h3>
+                <h4>Contexte et objectif</h4>
+                <p>Description du contexte et de l'objectif.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card sae wide" id="sae-4">
+            <div class="card-img"><img src="img/projet-4.png" alt="Aperçu du projet 4" loading="lazy"></div>
+            <div class="sae-body">
+              <div class="sae-top"><span class="sae-num">04</span></div>
+              <p class="sae-meta">Projet 4 · Période</p>
+              <h3>Titre du projet 4</h3>
+              <p class="sae-sum">Résumé du contexte et de l'objectif.</p>
+              <div class="sq-row"><span class="sq">O1</span><span class="sq">O4</span></div>
+              <div class="tags">
+                <button type="button" class="tag tag-btn" data-open="ac-3-1">Élément 3.1</button>
+              </div>
+              <div class="sae-foot"><button type="button" class="link-more" data-open="sae-4">Voir le détail →</button></div>
+              <div class="modal-source" hidden>
+                <p class="eyebrow">Projet 4 · Période</p>
+                <h3>Titre du projet 4</h3>
+                <h4>Contexte et objectif</h4>
+                <p>Description du contexte et de l'objectif.</p>
+              </div>
+            </div>
+          </article>
+
+          <div class="s2-band"><strong>Projets suivants</strong> (à venir)</div>
+        </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="wrap section">
-      <h2>Contact</h2>
-      <address class="grid grid-2">
-        <div class="box contact-item">
-          <div>
-            <p>Email</p>
-            <p class="contact-value"><a href="mailto:prenom.nom@exemple.fr">prenom.nom@exemple.fr</a></p>
-          </div>
-          <button type="button" class="btn copy">Copier</button>
+    <!-- 5. Lab personnel -->
+    <section id="lab" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">Lab</span>
+          <h2 class="h2">Projets <span>personnels</span></h2>
+          <p class="lead">Travaux et expérimentations menés en autonomie.</p>
         </div>
-        <div class="box contact-item">
-          <div>
-            <p>Téléphone</p>
-            <p class="contact-value"><a href="tel:+33600000000">+33 6 00 00 00 00</a></p>
-          </div>
-          <button type="button" class="btn copy">Copier</button>
+        <div class="lab-grid">
+          <article class="card lab">
+            <div class="card-img"><img src="img/lab-1.png" alt="Aperçu lab 1" loading="lazy"></div>
+            <div class="lab-body">
+              <h3>Lab 1</h3>
+              <p>Description courte de l'expérimentation.</p>
+              <div class="tags"><span class="tag">Tag 1</span></div>
+            </div>
+          </article>
+          <article class="card lab">
+            <div class="card-img"><img src="img/lab-2.png" alt="Aperçu lab 2" loading="lazy"></div>
+            <div class="lab-body">
+              <h3>Lab 2</h3>
+              <p>Description courte de l'expérimentation.</p>
+              <div class="tags"><span class="tag">Tag 2</span></div>
+            </div>
+          </article>
+          <article class="card lab">
+            <div class="card-img"><img src="img/lab-3.png" alt="Aperçu lab 3" loading="lazy"></div>
+            <div class="lab-body">
+              <h3>Lab 3</h3>
+              <p>Description courte de l'expérimentation.</p>
+              <div class="tags"><span class="tag">Tag 3</span></div>
+            </div>
+          </article>
         </div>
-        <div class="box contact-item">
-          <div>
-            <p>LinkedIn</p>
-            <p class="contact-value"><a href="#">https://linkedin.com/in/prenom-nom</a></p>
-          </div>
-          <button type="button" class="btn copy">Copier</button>
+      </div>
+    </section>
+
+    <!-- 6. Parcours (frise alternée) -->
+    <section id="parcours" class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="pill">Parcours</span>
+          <h2 class="h2">Expériences &amp; <span>formation</span></h2>
+          <p class="lead">Étapes clés de mon parcours.</p>
         </div>
-        <div class="box contact-item">
-          <div>
-            <p>GitHub</p>
-            <p class="contact-value"><a href="#">https://github.com/prenom-nom</a></p>
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="ico-sq tl-ico">1</span>
+            <article class="card is-current">
+              <p class="tl-date">Période · En cours</p>
+              <h3>Étape actuelle</h3>
+              <ul class="bullets">
+                <li>Point clé 1</li>
+                <li>Point clé 2</li>
+              </ul>
+            </article>
           </div>
-          <button type="button" class="btn copy">Copier</button>
+          <div class="tl-item">
+            <span class="ico-sq tl-ico">2</span>
+            <article class="card">
+              <p class="tl-date">Période</p>
+              <h3>Formation en cours</h3>
+              <p class="tl-org">Établissement, Ville</p>
+              <ul class="bullets">
+                <li>Point clé 1</li>
+                <li>Point clé 2</li>
+              </ul>
+            </article>
+          </div>
+          <div class="tl-item">
+            <span class="ico-sq tl-ico">3</span>
+            <article class="card">
+              <p class="tl-date">Période</p>
+              <h3>Parcours antérieur</h3>
+              <p class="tl-org">Établissement, Ville</p>
+              <ul class="bullets">
+                <li>Point clé 1</li>
+              </ul>
+            </article>
+          </div>
         </div>
-      </address>
+      </div>
+    </section>
+
+    <!-- 7. Certifications -->
+    <section id="certifs" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">Certifications</span>
+          <h2 class="h2">Formations &amp; <span>certifications</span></h2>
+          <p class="lead">Certifications obtenues ou en cours.</p>
+        </div>
+        <div class="cert-grid">
+          <div class="card cert"><span class="sq">C1</span><div><strong>Certification 1</strong><small>Organisme · Date / Statut</small></div></div>
+          <div class="card cert"><span class="sq">C2</span><div><strong>Certification 2</strong><small>Organisme · Date / Statut</small></div></div>
+          <div class="card cert"><span class="sq">C3</span><div><strong>Certification 3</strong><small>Organisme · Date / Statut</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Contact & formulaire -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">Contact</span>
+          <h2 class="h2">Me <span>contacter</span></h2>
+          <p class="lead">Coordonnées copiables en un clic et formulaire sans serveur.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-list">
+            <div class="card c-card">
+              <div class="c-main"><small>Email</small><span class="c-val" id="contactEmail">prenom.nom@exemple.fr</span></div>
+              <button type="button" class="copy-btn">Copier</button>
+            </div>
+            <div class="card c-card">
+              <div class="c-main"><small>LinkedIn</small><span class="c-val">https://linkedin.com/in/prenom-nom</span></div>
+              <button type="button" class="copy-btn">Copier</button>
+            </div>
+            <div class="card c-card">
+              <div class="c-main"><small>GitHub</small><span class="c-val">https://github.com/prenom-nom</span></div>
+              <button type="button" class="copy-btn">Copier</button>
+            </div>
+            <div class="card c-card">
+              <div class="c-main"><small>Téléphone</small><span class="c-val">+33 6 00 00 00 00</span></div>
+              <button type="button" class="copy-btn">Copier</button>
+            </div>
+          </div>
+
+          <form class="card form-card" id="mailForm">
+            <div class="row">
+              <input name="nom" placeholder="Votre nom" aria-label="Votre nom" required>
+              <input name="email" type="email" placeholder="Votre email" aria-label="Votre email" required>
+            </div>
+            <input name="objet" placeholder="Objet" aria-label="Objet">
+            <textarea name="message" placeholder="Votre message" aria-label="Votre message" required></textarea>
+            <button type="submit" class="btn">Ouvrir dans ma messagerie</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            <p class="form-note">Fonctionne sans serveur via le client mail.</p>
+          </form>
+        </div>
+      </div>
     </section>
   </main>
 
   <!-- Pied de page -->
-  <footer class="site-footer wrap">
-    <p>© <span id="year"></span> Prénom Nom</p>
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Prénom NOM</p>
+      <p><a href="#mentions">Mentions légales et crédits</a></p>
+    </div>
   </footer>
 
-  <!-- Fenêtre modale réutilisable -->
-  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <div class="box modal-box">
-      <button type="button" id="mClose" class="btn modal-close" aria-label="Fermer">Fermer</button>
-      <div id="mBody" class="modal-body"></div>
+  <!-- Bouton retour en haut -->
+  <button type="button" id="toTop" class="to-top" aria-label="Retour en haut">↑</button>
+
+  <!-- Fenêtre modale -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button type="button" id="modalClose" class="btn modal-close" aria-label="Fermer">Fermer</button>
+      <div id="modalBody" class="modal-body"></div>
     </div>
   </div>
 
-  <script src="script.js" defer></script>
+  <!-- Lightbox pour agrandir les images de preuves -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image agrandie">
+    <figure>
+      <img id="lightboxImg" alt="">
+      <figcaption id="lightboxCap"></figcaption>
+    </figure>
+  </div>
+
 </body>
 </html>
